@@ -1,0 +1,185 @@
+{
+  "recordVersion": "1.0",
+  "demoLabel": "Sample record",
+  "fictional": true,
+  "caseId": "TS-017",
+  "partFamily": "Control housing",
+  "account": "Alder Gauge Toolworks",
+  "incomingPart": {
+    "partId": "H-017",
+    "drawingRevision": "C"
+  },
+  "matchedJob": {
+    "jobId": "J-1048",
+    "drawingRevision": "B",
+    "matchRationale": "Similar envelope and mounting pattern. The prior job used straight pull at the comparison feature and standard shop polish.",
+    "historicalCycleTimeSeconds": 32
+  },
+  "reviewState": "draft_saved_finish_open",
+  "currentReviewer": {
+    "name": "Casey Vale",
+    "role": "Toolmaker reviewer"
+  },
+  "nextAction": "Verify the Zone A finish sample and obtain a supplier estimate.",
+  "exportedAt": "2026-11-25T15:30:00Z",
+  "exportStatus": "example_exported",
+  "sources": [
+    {
+      "sourceId": "CAD-H017",
+      "type": "part_model",
+      "title": "H-017 control housing geometry",
+      "version": "Rev C",
+      "sourceDate": "2026-11-17",
+      "sourceLocator": "Side and isometric views, callout A",
+      "evidenceState": "available",
+      "excerpt": "Lateral undercut at the housing side feature."
+    },
+    {
+      "sourceId": "DRW-H017",
+      "type": "drawing",
+      "title": "H-017 customer requirements",
+      "version": "Rev C",
+      "sourceDate": "2026-11-17",
+      "sourceLocator": "Notes 4 and 7, Zone A",
+      "evidenceState": "available",
+      "excerpt": "Side feature and finer cosmetic finish specified. Customer finish sample pending."
+    },
+    {
+      "sourceId": "DRW-J1048",
+      "type": "drawing",
+      "title": "J-1048 completed job drawing",
+      "version": "Rev B",
+      "sourceDate": "2026-08-07",
+      "sourceLocator": "Housing profile and mounting pattern",
+      "evidenceState": "available",
+      "excerpt": "Related envelope and mounting pattern. Straight pull at the comparison feature and standard shop polish."
+    },
+    {
+      "sourceId": "Q-J1048",
+      "type": "historical_estimate",
+      "title": "J-1048 estimated tooling cost",
+      "version": "Rev 2",
+      "sourceDate": "2026-08-12",
+      "sourceLocator": "Estimated tooling subtotal",
+      "evidenceState": "available",
+      "excerpt": "Estimated cost was USD 21,900 on the normalized tooling scope."
+    },
+    {
+      "sourceId": "CST-J1048",
+      "type": "historical_actual",
+      "title": "J-1048 normalized actual tooling cost",
+      "version": "Close v1",
+      "sourceDate": "2026-10-02",
+      "sourceLocator": "Closed tooling ledger, normalized subtotal",
+      "evidenceState": "available",
+      "excerpt": "Booked actual was USD 22,800, or USD 900 above the estimate."
+    },
+    {
+      "sourceId": "RUN-J1048",
+      "type": "historical_cycle_time",
+      "title": "J-1048 run record",
+      "version": "Trial v1",
+      "sourceDate": "2026-09-25",
+      "sourceLocator": "Historical cycle timing",
+      "evidenceState": "available",
+      "excerpt": "32 seconds per cycle. Historical context only."
+    },
+    {
+      "sourceId": "CST-J1092-S1",
+      "type": "historical_operation_cost",
+      "title": "J-1092 side-action operation",
+      "version": "Close v1",
+      "sourceDate": "2026-09-18",
+      "sourceLocator": "Booked cost for side-action operation S1",
+      "evidenceState": "available",
+      "excerpt": "USD 2,400 booked for an operation on a different completed mold."
+    },
+    {
+      "sourceId": "PENDING-FIN-H017",
+      "type": "missing_evidence_log",
+      "title": "Zone A finish follow-up",
+      "version": null,
+      "sourceDate": "2026-11-24",
+      "sourceLocator": "Open source request",
+      "evidenceState": "pending",
+      "excerpt": "Finish sample and supplier estimate requested. No cost value available."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "R-017-A",
+      "type": "side_action",
+      "proposedFinding": "Use J-1048 as the baseline and use the J-1092 side-action operation to support a draft allowance.",
+      "sourceIds": [
+        "CAD-H017",
+        "DRW-H017",
+        "DRW-J1048",
+        "CST-J1048",
+        "CST-J1092-S1"
+      ],
+      "unresolvedGap": null,
+      "assignedReviewer": {
+        "name": "Casey Vale",
+        "role": "Toolmaker reviewer"
+      },
+      "proposedAllowance": 2400,
+      "reviewedDecision": {
+        "status": "accepted_for_draft",
+        "reviewer": "Casey Vale",
+        "reviewedAt": "2026-11-25T15:21:00Z",
+        "note": "The undercut and proposed release direction are consistent with an added side action. Use the reference operation as a draft allowance.",
+        "acceptedAllowance": 2400
+      }
+    },
+    {
+      "findingId": "R-017-B",
+      "type": "finish_allowance",
+      "proposedFinding": "Review the finer Zone A finish and obtain a cost for the changed scope.",
+      "sourceIds": ["DRW-H017", "DRW-J1048", "PENDING-FIN-H017"],
+      "unresolvedGap": "Customer finish sample and supplier estimate are pending.",
+      "assignedReviewer": {
+        "name": "Rowan Pike",
+        "role": "Mold design engineer"
+      },
+      "proposedAllowance": null,
+      "reviewedDecision": {
+        "status": "open_unpriced",
+        "reviewer": "Casey Vale",
+        "reviewedAt": "2026-11-25T15:24:00Z",
+        "note": "Verify the Zone A sample and obtain a finishing estimate from the supplier.",
+        "acceptedAllowance": null
+      }
+    }
+  ],
+  "decisionHistory": [
+    {
+      "findingId": "R-017-A",
+      "action": "accepted_for_draft",
+      "actor": "Casey Vale",
+      "actorRole": "Toolmaker reviewer",
+      "at": "2026-11-25T15:21:00Z"
+    },
+    {
+      "findingId": "R-017-B",
+      "action": "left_open",
+      "actor": "Casey Vale",
+      "actorRole": "Toolmaker reviewer",
+      "at": "2026-11-25T15:24:00Z"
+    }
+  ],
+  "draft": {
+    "status": "saved_finish_open",
+    "currency": "USD",
+    "historicalEstimate": 21900,
+    "historicalEstimateSourceId": "Q-J1048",
+    "historicalActualVariance": 900,
+    "baseline": 22800,
+    "baselineSourceId": "CST-J1048",
+    "acceptedAdjustments": [{"findingId": "R-017-A", "amount": 2400}],
+    "unresolvedAdjustments": [{"findingId": "R-017-B", "amount": null}],
+    "acceptedSubtotal": 25200,
+    "subtotalScope": "Fictional working tooling cost with side-action allowance. The open finish allowance is excluded."
+  },
+  "releaseAuthority": "Toolmaker",
+  "productionAction": "none"
+}
