@@ -10,10 +10,10 @@ export const cases = [
     ['CAD-H017','Incoming geometry','Rev C','2026-11-17','Lateral undercut at the housing side feature.'],
     ['DRW-H017','Drawing notes 4 and 7','Rev C','2026-11-17','Side feature and finer finish in Zone A. Customer finish sample pending.'],
     ['DRW-J1048','Completed job drawing','Rev B','2026-08-07','Similar envelope and mounting pattern. Straight pull and standard shop polish.'],
-    ['Q-J1048','Original tooling estimate','Rev 2','2026-08-12','$21,900 on the same normalized cost scope.'],
-    ['CST-J1048','Normalized job-cost ledger','Close v1','2026-10-02','$22,800 booked actual tooling cost. $900 above the estimate.'],
+    ['Q-J1048','Original tooling estimate','Rev 2','2026-08-12','489 027 Kč on the same normalized cost scope.'],
+    ['CST-J1048','Normalized job-cost ledger','Close v1','2026-10-02','509 124 Kč booked actual tooling cost. 20 097 Kč above the estimate.'],
     ['RUN-J1048','Historical cycle time','Trial v1','2026-09-25','32 seconds per cycle. Historical context only.'],
-    ['CST-J1092-S1','Side-action operation reference','Close v1','2026-09-18','$2,400 booked for one operation on a different mold.'],
+    ['CST-J1092-S1','Side-action operation reference','Close v1','2026-09-18','53 592 Kč booked for one operation on a different mold.'],
     ['PENDING-FIN-H017','Finish follow-up','Pending','2026-11-24','Confirm the finish sample and obtain a supplier estimate. No amount available.']]},
   {id:'TS-023', part:'H-023 sensor cover', prior:'J-1031', state:'Evidence incomplete', summary:'The prior footprint is similar. Resin and tolerance are open, and actual tooling costs are missing.', sources:[
     ['DRW-H023','Incoming drawing','Rev A','2026-11-19','Resin is marked TBD. One tolerance requires clarification.'],
@@ -21,8 +21,8 @@ export const cases = [
     ['Q-J1031','Historical quote','Rev 1','2026-07-28','The original estimate exists. The normalized actual tooling ledger is missing.'],
     ['PENDING-CST-J1031','Actual-cost follow-up','Pending','2026-11-24','Request the closed-job ledger and confirm the current requirements.']]}
 ];
-export const costs=[['Design',3400,3600],['Mold base and components',5100,5100],['Machining and bench work',11000,11200],['Finish and tryout',2400,2900]];
-export const money = value => '$' + value.toLocaleString('en-US');
+export const costs=[['Design',75922,80388],['Mold base and components',113883,113883],['Machining and bench work',245630,250096],['Finish and tryout',53592,64757]];
+export const money = value => new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0}).format(value);
 export const useCases=[
   ['Independent toolmakers','Find a starting point for a new RFQ.','Compare a current drawing with a completed mold in the same part family. Start with the drawing and normalized job-cost ledger.','/demo#compare','shop-bench'],
   ['Contract injection molders','Give estimating and engineering the same evidence.','Review a side feature and a finer finish before carrying the scope into the worksheet.','/demo#review','assembly'],
@@ -34,9 +34,9 @@ export const questions=[
   ['What records are needed for the pilot?','Representative drawings and revisions, historical quotes, cycle times and normalized actual job costs for one part family. Your data owner approves the access scope.'],
   ['Does the demo send a customer quote?','The demo saves a fictional working draft and exports a sample review record. The shop toolmaker retains quote-release authority.'],
   ['Can we keep our current worksheet or quoting system?','Yes. It defines the evaluation baseline. File compatibility, record handoffs and integrations are scoped during discovery.'],
-  ['How much does the paid evaluation cost?','The fee is scoped for each shop. The proposed annual shop license is a $36,000 price hypothesis with quote-volume tiers under evaluation.']
+  ['How much does the paid evaluation cost?','The fee is scoped for each shop. The proposed annual shop license is a 803 880 Kč price hypothesis with quote-volume tiers under evaluation.']
 ];
-export const routes=['/','/platform',...offers.map(x=>'/platform/'+x.slug),'/use-cases','/demo','/demo/buyer-workspace','/pricing','/pilot','/resources/evaluation-scorecard','/resources/sources','/trust','/about','/contact','/sign-in','/privacy','/terms'];
+export const routes=['/news/redqueen-fund-investment','/','/platform',...offers.map(x=>'/platform/'+x.slug),'/use-cases','/demo','/demo/buyer-workspace','/pricing','/pilot','/resources/evaluation-scorecard','/resources/sources','/trust','/about','/contact','/sign-in','/privacy','/terms'];
 export const sources=[
   ['Siemens NX Mold Connect','Siemens documents geometry review, design-for-manufacturability analysis, feature recognition and tooling costing for injection mold RFQs.','https://blogs.sw.siemens.com/designcenter/mold-making-rfq-software/'],
   ['Paperless Parts','The vendor documents historical-work import and describes similar geometry and feature search as an extended beta.','https://help.paperlessparts.com/s/article/similar-parts-search-beta'],

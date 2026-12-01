@@ -62,7 +62,7 @@
       "sourceDate": "2026-08-12",
       "sourceLocator": "Estimated tooling subtotal",
       "evidenceState": "available",
-      "excerpt": "Estimated cost was USD 21,900 on the normalized tooling scope."
+      "excerpt": "Estimated cost was 489 027 Kč on the normalized tooling scope."
     },
     {
       "sourceId": "CST-J1048",
@@ -72,7 +72,7 @@
       "sourceDate": "2026-10-02",
       "sourceLocator": "Closed tooling ledger, normalized subtotal",
       "evidenceState": "available",
-      "excerpt": "Booked actual was USD 22,800, or USD 900 above the estimate."
+      "excerpt": "Booked actual was 509 124 Kč, or 20 097 Kč above the estimate."
     },
     {
       "sourceId": "RUN-J1048",
@@ -92,7 +92,7 @@
       "sourceDate": "2026-09-18",
       "sourceLocator": "Booked cost for side-action operation S1",
       "evidenceState": "available",
-      "excerpt": "USD 2,400 booked for an operation on a different completed mold."
+      "excerpt": "53 592 Kč booked for an operation on a different completed mold."
     },
     {
       "sourceId": "PENDING-FIN-H017",
@@ -122,13 +122,13 @@
         "name": "Casey Vale",
         "role": "Toolmaker reviewer"
       },
-      "proposedAllowance": 2400,
+      "proposedAllowance": 53592,
       "reviewedDecision": {
         "status": "accepted_for_draft",
         "reviewer": "Casey Vale",
         "reviewedAt": "2026-11-25T15:21:00Z",
         "note": "The undercut and proposed release direction are consistent with an added side action. Use the reference operation as a draft allowance.",
-        "acceptedAllowance": 2400
+        "acceptedAllowance": 53592
       }
     },
     {
@@ -169,15 +169,15 @@
   ],
   "draft": {
     "status": "saved_finish_open",
-    "currency": "USD",
-    "historicalEstimate": 21900,
+    "currency": "CZK",
+    "historicalEstimate": 489027,
     "historicalEstimateSourceId": "Q-J1048",
-    "historicalActualVariance": 900,
-    "baseline": 22800,
+    "historicalActualVariance": 20097,
+    "baseline": 509124,
     "baselineSourceId": "CST-J1048",
-    "acceptedAdjustments": [{"findingId": "R-017-A", "amount": 2400}],
+    "acceptedAdjustments": [{"findingId": "R-017-A", "amount": 53592}],
     "unresolvedAdjustments": [{"findingId": "R-017-B", "amount": null}],
-    "acceptedSubtotal": 25200,
+    "acceptedSubtotal": 562716,
     "subtotalScope": "Fictional working tooling cost with side-action allowance. The open finish allowance is excluded."
   },
   "releaseAuthority": "Toolmaker",
