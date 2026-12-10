@@ -1,3 +1,4 @@
+import { HomeTeam, TeamPage } from './Team';
 
 import React,{useEffect,useState,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -56,7 +57,7 @@ function Header({replay}){
   </header>;
 }
 function Footer(){
-  const columns=[['Platform',[['Overview','/platform'],...offers.map(x=>[x.name,moduleHref(x)])]],['Evaluate',[['Use cases','/use-cases'],['Interactive demo','/demo'],['Pricing','/pricing'],['Paid evaluation','/pilot'],['Scorecard','/resources/evaluation-scorecard']]],['Company',[['News',pressPath],['About','/about'],['Data and review controls','/trust'],['Contact','/contact'],['Market sources','/resources/sources'],['Sign in','/sign-in']]]];
+  const columns=[['Platform',[['Overview','/platform'],...offers.map(x=>[x.name,moduleHref(x)])]],['Evaluate',[['Use cases','/use-cases'],['Interactive demo','/demo'],['Pricing','/pricing'],['Paid evaluation','/pilot'],['Scorecard','/resources/evaluation-scorecard']]],['Company',[['News',pressPath],['About','/about'],['Team','/team/'],['Data and review controls','/trust'],['Contact','/contact'],['Market sources','/resources/sources'],['Sign in','/sign-in']]]];
   return <footer data-scene="steel" id="footer" data-home-chapter={path==='/'?'footer':undefined}><div className="wrap footer-layout"><div className="foot-intro"><Brand reversed/><CompanyContact/><p>Evidence for injection mold tooling estimates.</p></div>{columns.map(([title,items])=><div className="foot-group" key={title}><span><ToolIcon name={title==='Platform'?'mold':title==='Evaluate'?'gauge':'wrench'}/>{title}</span>{items.map(([label,url])=><a key={url} href={url}><ToolIcon name={iconFor(url)}/>{label}</a>)}</div>)}</div><div className="wrap footer-end"><small>© 2026 ToolingScope · Concept preview</small><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></footer>;
 }
 function Intro({skip}){
@@ -387,7 +388,8 @@ function View({replay}){
  const idx=offers.findIndex(x=>path===moduleHref(x));
  if(idx>=0)return <ModulePage offer={offers[idx]} index={idx}/>;
  switch(path){
-  case '/':return <Home replay={replay}/>;
+  case '/':return <><Home replay={replay}/><HomeTeam/></>;
+  case '/team':return <TeamPage/>;
   case '/platform':return <Platform/>;
   case '/use-cases':return <Uses/>;
   case '/demo':return <Workbench/>;
